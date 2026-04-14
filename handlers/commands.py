@@ -107,12 +107,13 @@ async def _build_menu_kb(settings: Settings) -> ReplyKeyboardMarkup:
             label += f" (@{uname})"
     else:
         label = "🔑 Telegramga kirish"
+
     return ReplyKeyboardMarkup(
         keyboard=[
-            [KeyboardButton(text="📊 Haftalik hisobot"), KeyboardButton(text="📈 Oylik hisobot")],
-            [KeyboardButton(text="🤖 AI Tahlil")],
-            [KeyboardButton(text="🔗 Kanal qo'shish"), KeyboardButton(text="📂 Mening kanallarim")],
-            [KeyboardButton(text=label)]
+        [KeyboardButton(text="📊 Haftalik hisobot"), KeyboardButton(text="📈 Oylik hisobot")],
+        [KeyboardButton(text="🤖 AI Tahlil")],
+        [KeyboardButton(text="🔗 Kanal qo'shish"), KeyboardButton(text="📂 Mening kanallarim")],
+        [KeyboardButton(text=label)]
         ],
         resize_keyboard=True,
         is_persistent=True
