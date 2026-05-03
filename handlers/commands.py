@@ -362,7 +362,7 @@ async def _send_report(message: Message, kind: str) -> None:
     if not row:
         await message.answer("Avval <code>/connect</code> qiling.", parse_mode="HTML")
         return
-    channel_id, title, _ = row
+    channel_id, title, username = row
     svc = AnalyticsService(db)
     from services.analytics import ReportKind
 
@@ -371,7 +371,7 @@ async def _send_report(message: Message, kind: str) -> None:
     # Telethon orqali views va comments yangilash
     if data.posts:
         from dataclasses import replace as dc_replace
-        updated_posts = await merge_telethon_views(settings, db, channel_id, list(data.posts))
+        updated_posts = await merge_telethon_views(settings, db, username,channel_id,  list(data.posts))
         # top listlarni ham yangilash
         data = dc_replace(data, posts=updated_posts)
         # top_views, top_reactions, top_comments, top_post, best_engagement ham qayta hisoblash
@@ -465,7 +465,7 @@ async def cmd_ai_weekly(message: Message) -> None:
         return
 
     status = await message.answer("⏳ AI haftalik tahlil tayyorlanmoqda… (bir necha soniya)")
-    posts = await merge_telethon_views(settings, db, channel_id, posts)
+    posts = await merge_telethon_views(settings, db, username, channel_id, posts)
     
     # Komment matnlarini olish
     from services.telethon_views import fetch_post_comments

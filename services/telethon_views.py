@@ -20,6 +20,7 @@ _MAX_COMMENTS_PER_POST = 20
 async def merge_telethon_views(
     settings: Settings,
     db: Database,
+    username: str,
     channel_id: int,
     posts: list[PostRow],
 ) -> list[PostRow]:
@@ -28,6 +29,7 @@ async def merge_telethon_views(
         return posts
     if not settings.telethon_api_id or not settings.telethon_api_hash or not settings.telethon_session_path:
         return posts
+    print(f'merge_telethon_views: username={username}, posts={len(posts)}')
     session_path = Path(settings.telethon_session_path)
     # Telethon avtomatik .session qo'shadi, shuning uchun ikkalasini tekshiramiz
     session_file = session_path.with_suffix(".session") if session_path.suffix != ".session" else session_path
@@ -52,8 +54,9 @@ async def merge_telethon_views(
         if not await client.is_user_authorized():
             logger.warning("Telethon: foydalanuvchi sessiyasi yo'q — login_telethon.py ni bajarib ko'ring")
             return posts
-        entity = await client.get_entity(channel_id)
+        entity = await client.get_entity(username)
         ids = [p.message_id for p in posts]
+        print(f'fetching views for {len(ids)} posts...')
         for i in range(0, len(ids), _CHUNK):
             batch = ids[i : i + _CHUNK]
             msgs = await client.get_messages(entity, ids=batch)
@@ -94,6 +97,7 @@ async def merge_telethon_views(
             ))
         else:
             updated.append(p)
+    print(f'views yangilandi: {len(updated)} posts, mapping={len(mapping)}')
     return updated
 
 

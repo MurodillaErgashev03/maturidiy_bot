@@ -47,7 +47,7 @@ async def cb_report_switch(query: CallbackQuery) -> None:
     if not row:
         await query.answer("Avval /connect", show_alert=True)
         return
-    channel_id, title, _ = row
+    channel_id, title, username = row
     svc = AnalyticsService(db)
     from services.analytics import ReportKind
 
@@ -56,7 +56,7 @@ async def cb_report_switch(query: CallbackQuery) -> None:
     if data.posts:
         from dataclasses import replace as dc_replace
         from services.analytics import _top_n, _pick_best_post, _engagement_rate
-        updated_posts = await merge_telethon_views(settings, db, channel_id, list(data.posts))
+        updated_posts = await merge_telethon_views(settings, db, username, channel_id, list(data.posts))
         top_views = _top_n(updated_posts, lambda p: p.views, 5)
         top_reactions = _top_n(updated_posts, lambda p: p.reactions_total, 5)
         top_comments = _top_n(updated_posts, lambda p: p.comments_count, 5)
